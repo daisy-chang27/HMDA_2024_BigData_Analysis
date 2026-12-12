@@ -1,0 +1,100 @@
+column,role
+activity_year,context / not used in RQ tables
+lei,context / not used in RQ tables
+derived_msa_md,context / not used in RQ tables
+state_code,2-letter state / territory
+county_code,context / not used in RQ tables
+census_tract,context / not used in RQ tables
+conforming_loan_limit,context / not used in RQ tables
+derived_loan_product_type,context / not used in RQ tables
+derived_dwelling_category,context / not used in RQ tables
+derived_ethnicity,context / not used in RQ tables
+derived_race,context / not used in RQ tables
+derived_sex,context / not used in RQ tables
+action_taken,outcome code 1-8
+purchaser_type,context / not used in RQ tables
+preapproval,context / not used in RQ tables
+loan_type,programme code 1-4
+loan_purpose,purpose code 1-5
+lien_status,context / not used in RQ tables
+reverse_mortgage,context / not used in RQ tables
+open_end_line_of_credit,context / not used in RQ tables
+business_or_commercial_purpose,context / not used in RQ tables
+loan_amount,"USD, integer"
+combined_loan_to_value_ratio,context / not used in RQ tables
+interest_rate,percent
+rate_spread,percentage points vs APOR
+hoepa_status,context / not used in RQ tables
+total_loan_costs,context / not used in RQ tables
+total_points_and_fees,context / not used in RQ tables
+origination_charges,context / not used in RQ tables
+discount_points,context / not used in RQ tables
+lender_credits,context / not used in RQ tables
+loan_term,context / not used in RQ tables
+prepayment_penalty_term,context / not used in RQ tables
+intro_rate_period,context / not used in RQ tables
+negative_amortization,context / not used in RQ tables
+interest_only_payment,context / not used in RQ tables
+balloon_payment,context / not used in RQ tables
+other_nonamortizing_features,context / not used in RQ tables
+property_value,context / not used in RQ tables
+construction_method,context / not used in RQ tables
+occupancy_type,context / not used in RQ tables
+manufactured_home_secured_property_type,context / not used in RQ tables
+manufactured_home_land_property_interest,context / not used in RQ tables
+total_units,context / not used in RQ tables
+multifamily_affordable_units,context / not used in RQ tables
+income,thousands USD
+debt_to_income_ratio,banded string
+applicant_credit_score_type,context / not used in RQ tables
+co_applicant_credit_score_type,context / not used in RQ tables
+applicant_ethnicity_1,context / not used in RQ tables
+applicant_ethnicity_2,context / not used in RQ tables
+applicant_ethnicity_3,context / not used in RQ tables
+applicant_ethnicity_4,context / not used in RQ tables
+applicant_ethnicity_5,context / not used in RQ tables
+co_applicant_ethnicity_1,context / not used in RQ tables
+co_applicant_ethnicity_2,context / not used in RQ tables
+co_applicant_ethnicity_3,context / not used in RQ tables
+co_applicant_ethnicity_4,context / not used in RQ tables
+co_applicant_ethnicity_5,context / not used in RQ tables
+applicant_ethnicity_observed,context / not used in RQ tables
+co_applicant_ethnicity_observed,context / not used in RQ tables
+applicant_race_1,context / not used in RQ tables
+applicant_race_2,context / not used in RQ tables
+applicant_race_3,context / not used in RQ tables
+applicant_race_4,context / not used in RQ tables
+applicant_race_5,context / not used in RQ tables
+co_applicant_race_1,context / not used in RQ tables
+co_applicant_race_2,context / not used in RQ tables
+co_applicant_race_3,context / not used in RQ tables
+co_applicant_race_4,context / not used in RQ tables
+co_applicant_race_5,context / not used in RQ tables
+applicant_race_observed,context / not used in RQ tables
+co_applicant_race_observed,context / not used in RQ tables
+applicant_sex,context / not used in RQ tables
+co_applicant_sex,context / not used in RQ tables
+applicant_sex_observed,context / not used in RQ tables
+co_applicant_sex_observed,context / not used in RQ tables
+applicant_age,context / not used in RQ tables
+co_applicant_age,context / not used in RQ tables
+applicant_age_above_62,context / not used in RQ tables
+co_applicant_age_above_62,context / not used in RQ tables
+submission_of_application,context / not used in RQ tables
+initially_payable_to_institution,context / not used in RQ tables
+aus_1,context / not used in RQ tables
+aus_2,context / not used in RQ tables
+aus_3,context / not used in RQ tables
+aus_4,context / not used in RQ tables
+aus_5,context / not used in RQ tables
+denial_reason_1,reason code 1-10
+denial_reason_2,context / not used in RQ tables
+denial_reason_3,context / not used in RQ tables
+denial_reason_4,context / not used in RQ tables
+tract_population,context / not used in RQ tables
+tract_minority_population_percent,context / not used in RQ tables
+ffiec_msa_md_median_family_income,context / not used in RQ tables
+tract_to_msa_income_percentage,context / not used in RQ tables
+tract_owner_occupied_units,context / not used in RQ tables
+tract_one_to_four_family_homes,context / not used in RQ tables
+tract_median_age_of_housing_units,context / not used in RQ tables

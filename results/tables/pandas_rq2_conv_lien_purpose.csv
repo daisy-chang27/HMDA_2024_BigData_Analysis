@@ -1,0 +1,9 @@
+lien_status,loan_purpose_name,n_rate,median_rate,p90_rate
+1,Cash-out Refinance,339165,6.9900,8.2500
+1,Home Improvement,109652,7.7500,9.7000
+1,Home Purchase,2338499,6.7500,7.8750
+1,Refinancing,336138,6.6250,8.6250
+2,Cash-out Refinance,204646,9.0000,11.0000
+2,Home Improvement,448604,8.5000,10.5400
+2,Home Purchase,74003,7.8750,9.7500
+2,Refinancing,146940,8.2500,9.9900

@@ -1,0 +1,37 @@
+income_quartile,reason_code,reason,n_cited,pct_of_denied_quartile
+Q1 (lowest),1,Debt-to-income ratio,256026,52.38137131
+Q2,1,Debt-to-income ratio,197899,40.04925740
+Q3,1,Debt-to-income ratio,159700,33.14185628
+Q4 (highest),1,Debt-to-income ratio,121277,24.97724230
+Q1 (lowest),2,Employment history,12881,2.63537470
+Q2,2,Employment history,9512,1.92496443
+Q3,2,Employment history,7535,1.56370624
+Q4 (highest),2,Employment history,5691,1.17207291
+Q1 (lowest),3,Credit history,174693,35.74113136
+Q2,3,Credit history,171491,34.70501215
+Q3,3,Credit history,159442,33.08831464
+Q4 (highest),3,Credit history,139951,28.82319020
+Q1 (lowest),4,Collateral,50813,10.39603251
+Q2,4,Collateral,73377,14.84946543
+Q3,4,Collateral,87096,18.07465945
+Q4 (highest),4,Collateral,111796,23.02461127
+Q1 (lowest),5,Insufficient cash,33872,6.93000636
+Q2,5,Insufficient cash,31821,6.43968600
+Q3,5,Insufficient cash,24492,5.08271975
+Q4 (highest),5,Insufficient cash,19583,4.03315827
+Q1 (lowest),6,Unverifiable information,24765,5.06676924
+Q2,6,Unverifiable information,26597,5.38249359
+Q3,6,Unverifiable information,27147,5.63370052
+Q4 (highest),6,Unverifiable information,31779,6.54494903
+Q1 (lowest),7,Credit application incomplete,39020,7.98325603
+Q2,7,Credit application incomplete,54820,11.09404439
+Q3,7,Credit application incomplete,65238,13.53856243
+Q4 (highest),7,Credit application incomplete,79803,16.43558851
+Q1 (lowest),8,Mortgage insurance denied,168,0.03437178
+Q2,8,Mortgage insurance denied,258,0.05221203
+Q3,8,Mortgage insurance denied,290,0.06018246
+Q4 (highest),8,Mortgage insurance denied,284,0.05849037
+Q1 (lowest),9,Other,59383,12.14940269
+Q2,9,Other,56296,11.39274577
+Q3,9,Other,60480,12.55115509
+Q4 (highest),9,Other,76748,15.80640511

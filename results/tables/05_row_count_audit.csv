@@ -1,0 +1,7 @@
+step,n_after,n_before,excluded,rule
+Raw rows (2024 filter),12259199,12259199,0,activity_year == 2024
+Main outcome sample 1/2/3,8661779,12259199,3597420,"action_taken in {1,2,3}"
+Originated (pricing sample),6197085,12259199,6062114,action_taken == 1
+Denied (reason sample),2103462,12259199,10155737,action_taken == 3
+Main sample with valid DTI,7719700,8661779,942079,dti_group is not null
+Denied with positive income,1950330,2103462,153132,income > 0

@@ -1,0 +1,13 @@
+{
+  "total_rows": 12259199,
+  "full_99_col_duplicate_groups": 20229,
+  "full_99_col_potential_excess_rows": 26755,
+  "full_99_col_excess_pct": 0.2182,
+  "core_25_col_duplicate_groups": 164222,
+  "core_25_col_potential_excess_rows": 315737,
+  "core_25_col_excess_pct": 2.5755,
+  "sample_a_dedup99_n": 8651047,
+  "sample_a_dedup99_denial_rate_pct": 24.2648,
+  "decision": "Retain all rows; do NOT call dropDuplicates()",
+  "rationale": "Public HMDA omits unique loan IDs and rounds loan_amount ($10k), property_value ($10k), income ($1k), DTI, and age; independent applicants can legitimately match across public attributes."
+}

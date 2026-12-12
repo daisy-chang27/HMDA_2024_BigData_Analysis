@@ -1,0 +1,23 @@
+# Large raw / processed HMDA datasets & runtime logs
+data/raw/
+data/processed/
+logs/
+*.parquet
+*.crc
+
+# Jupyter / Python artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Drive / LaTeX build temp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

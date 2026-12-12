@@ -1,0 +1,19 @@
+comparison,key,metric,pandas,spark,abs_diff,tolerance,status
+C0a independent cleaning (first 1M raw),rows_after_2024_filter,rows_after_2024_filter,1000000.0,1000000.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),eligible_main_count,eligible_main_count,709091.0,709091.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),originated_count,originated_count,526023.0,526023.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),denied_count,denied_count,156611.0,156611.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),dti_valid_main_count,dti_valid_main_count,590473.0,590473.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),income_missing_count,income_missing_count,182614.0,182614.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),rate_valid_orig_count,rate_valid_orig_count,494762.0,494762.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),cltv_outlier_count,cltv_outlier_count,268.0,268.0,0.0,0.0,PASS
+C0a independent cleaning (first 1M raw),mean_loan_amount_orig,mean_loan_amount_orig,355775.00413480017,355775.00413480017,0.0,0.0001,PASS
+C0b independent cleaning (1M random),rows_after_2024_filter,rows_after_2024_filter,1005106.0,1005106.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),eligible_main_count,eligible_main_count,710312.0,710312.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),originated_count,originated_count,508487.0,508487.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),denied_count,denied_count,172552.0,172552.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),dti_valid_main_count,dti_valid_main_count,633231.0,633231.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),income_missing_count,income_missing_count,145852.0,145852.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),rate_valid_orig_count,rate_valid_orig_count,485481.0,485481.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),cltv_outlier_count,cltv_outlier_count,422.0,422.0,0.0,0.0,PASS
+C0b independent cleaning (1M random),mean_loan_amount_orig,mean_loan_amount_orig,329484.2247687748,329484.2247687748,0.0,0.0001,PASS

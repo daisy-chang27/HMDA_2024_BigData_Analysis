@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "comparison": "C1 record counts",
+      "checks": 4,
+      "rows_compared": 4,
+      "max_abs_diff": 0.0,
+      "failures": 0,
+      "status": "PASS"
+    },
+    {
+      "comparison": "C2 RQ1 denial",
+      "checks": 48,
+      "rows_compared": 16,
+      "max_abs_diff": 0.0,
+      "failures": 0,
+      "status": "PASS"
+    },
+    {
+      "comparison": "C3 RQ3 state",
+      "checks": 330,
+      "rows_compared": 55,
+      "max_abs_diff": 4.999999987376214e-07,
+      "failures": 0,
+      "status": "PASS"
+    },
+    {
+      "comparison": "C4 RQ2 pricing",
+      "checks": 96,
+      "rows_compared": 16,
+      "max_abs_diff": 0.0,
+      "failures": 0,
+      "status": "PASS"
+    },
+    {
+      "comparison": "C5 RQ4 reasons",
+      "checks": 36,
+      "rows_compared": 36,
+      "max_abs_diff": 0.0,
+      "failures": 0,
+      "status": "PASS"
+    }
+  ],
+  "seconds": 0.6,
+  "tolerance_note": "counts exact; rates/means compared with abs tolerance 1e-6 (USD amounts 1.0)."
+}

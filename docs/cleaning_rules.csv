@@ -1,0 +1,11 @@
+field,raw_issue,rule,effect
+activity_year,must equal 2024,filter activity_year == 2024,all rows
+action_taken,codes 1-8,"keep raw code; Sample A = {1,2,3}, sensitivity {1..5}",Table 0 / RQ1-4
+debt_to_income_ratio,"36-49 lack '%', NA/Exempt",map '36'/'36%' into 4 analytical bands; NA/Exempt -> Unknown,RQ1
+income,NA / Exempt / <=0 / extreme max,coerce numeric; national quartiles on action=3 & income>0,RQ4 / ML
+loan_amount,extreme commercial highs,coerce numeric; flag loan_amount_valid (>0),RQ3 / Scope / ML
+interest_rate,NA / Exempt / outliers,"coerce numeric; flag interest_rate_valid in (0, 20]; Reg uses (0.5, 15]",RQ2 / Regression
+rate_spread,Reg Z coverage / outliers,"coerce numeric; flag rate_spread_valid in [-10, 15]",RQ2
+combined_loan_to_value_ratio,extreme max ~10.9B%,keep raw; flag cltv_outlier_flag (<=0 or >200); cltv_clean in ML,Outliers / ML
+scope_flags,business / open-end / reverse / >4 units,retain raw & run sensitivity excluding non-standard scope,Scope sensitivity
+state_code,blank / territories,uppercase string; 50 states + DC separated from territories,RQ3

@@ -1,0 +1,25 @@
+{
+  "rq1_rows": 16,
+  "rq2_rows": 16,
+  "rq3_rows": 55,
+  "rq4_rows": 4,
+  "lei_total_spark": 4910,
+  "lei_1k_spark": 934,
+  "lei_1k_median_spark": 15.150015001500151,
+  "lei_1k_weighted_rate_pct": 25.309298211568695,
+  "pandas_lei_1k_weighted_rate_pct": 25.309298211568695,
+  "quartile_cutoffs": [
+    51.0,
+    82.0,
+    131.0
+  ],
+  "counts": {
+    "raw_rows": 12259199,
+    "main_sample": 8661779,
+    "originated": 6197085,
+    "denied": 2103462,
+    "dti_unknown_main": 942079
+  },
+  "seconds": 27.4,
+  "spark_version": "3.5.3"
+}

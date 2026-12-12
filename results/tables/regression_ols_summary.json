@@ -1,0 +1,9 @@
+{
+  "n": 120000,
+  "r2": 0.37862060437472944,
+  "adj_r2": 0.3784600385466387,
+  "f_pvalue_display": "< 1e-300",
+  "breusch_pagan_stat": 13085.130832069237,
+  "breusch_pagan_p_display": "< 1e-300",
+  "condition_number": 17947.705095848854
+}

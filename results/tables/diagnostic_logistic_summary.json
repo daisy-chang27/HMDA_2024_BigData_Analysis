@@ -1,0 +1,11 @@
+{
+  "n": 400000,
+  "n_eligible": 6130823,
+  "pseudo_r2": 0.20947703206894908,
+  "auc_in_sample": 0.7872216641777181,
+  "n_clusters_lei": 2611,
+  "sample2_seed": 123,
+  "sample2_dti50_or": 7.910311995742852,
+  "sample2_pseudo_r2": 0.2117130805224734,
+  "se_note": "Standard errors clustered by lending institution (LEI)."
+}

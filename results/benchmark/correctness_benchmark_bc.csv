@@ -1,0 +1,4 @@
+workload,groups_matched,checks,max_abs_diff,status
+B: Percentile + Join,324,1296,0.0,PASS
+C: End-to-End Read + Agg,324,648,0.0,PASS
+C vs A (100% Sanity),324,648,0.0,PASS

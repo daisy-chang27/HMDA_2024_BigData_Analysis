@@ -1,0 +1,4 @@
+model,split,r2,rmse_pp,mae_pp
+Gradient Boosting,train,0.565251,1.023007,0.695513
+Gradient Boosting,test,0.558533,1.033314,0.699776
+Mean baseline,test,-0.000009,1.555196,1.119565

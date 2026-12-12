@@ -1,0 +1,9 @@
+Feature,Status,Availability & Audit Rationale
+"loan_amount, property_value",Included (log1p),Reported transaction size; may reflect appraisal update during underwriting
+income,Included (log1p),Relied-upon income; positive values only
+combined_loan_to_value_ratio,Included (cltv_clean),Outliers >200% or <=0 set NaN prior to median imputation + scaling
+"loan_term, lien_status, occupancy, loan_type, loan_purpose, region",Included,Core structural contract & geographic features
+dti_group,Included,Published analytical DTI band (Unknown preserved as category)
+applicant_age_group,Ablation tested,Evaluated in Age-Feature Ablation (Model A with vs Model B without)
+"derived_race, derived_ethnicity, derived_sex",Excluded,Protected classes excluded under ECOA fair-lending principles
+"action_taken, denial_reason_1..4, interest_rate, rate_spread",Excluded,Post-decision / target-leaking attributes

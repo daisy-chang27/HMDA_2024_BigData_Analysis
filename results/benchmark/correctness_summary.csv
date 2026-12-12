@@ -1,0 +1,12 @@
+comparison,checks,rows_compared,max_abs_diff,failures,status
+C0a independent cleaning (first 1M raw),9,9,0,0,PASS
+C0b independent cleaning (1M random),9,9,0,0,PASS
+C1 record counts,4,4,0,0,PASS
+C2 RQ1 denial,48,16,0,0,PASS
+C3 RQ3 state + diagnostics,440,55,0,0,PASS
+C3b RQ3 standardization,153,51,3.552713679e-15,0,PASS
+C3c LEI parity,14730,4910,0,0,PASS
+C4 RQ2 pricing,144,16,1.073985345e-11,0,PASS
+C4b RQ2 controlled,32,4,4.003020138e-12,0,PASS
+C5 RQ4 reasons,36,36,0,0,PASS
+C5b RQ4 cutoffs,3,3,0,0,PASS

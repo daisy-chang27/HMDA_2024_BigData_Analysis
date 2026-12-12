@@ -1,0 +1,3 @@
+Cohort,N,Denial_Rate_Pct
+Full Sample A (8.66M),8661779,24.2844
+Randomized ML Sample (1.00M),1000000,24.3232

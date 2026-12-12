@@ -1,0 +1,7 @@
+config,scale,groups,checks,max_diff,status
+"PySpark (local[4], 64p)",25%,317,634,0.0,PASS
+"PySpark (local[4], 64p)",50%,322,644,0.0,PASS
+"PySpark (local[4], 64p)",100%,324,648,0.0,PASS
+"PySpark (local[*], 16p)",25%,317,634,0.0,PASS
+"PySpark (local[*], 16p)",50%,322,644,0.0,PASS
+"PySpark (local[*], 16p)",100%,324,648,0.0,PASS

@@ -1,0 +1,315 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.55in,top=0.5in,bottom=0.52in]{geometry}
+\setlength{\columnsep}{0.22in}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+\graphicspath{{../figures/}{figures/}}
+\definecolor{navy}{HTML}{1F3B73}
+\definecolor{teal}{HTML}{2A9D8F}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+
+\titleformat{\section}{\normalsize\bfseries\color{navy}}{\thesection.}{0.45em}{}
+\titleformat{\subsection}{\small\bfseries\color{teal}}{\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{6pt}{2.5pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lfoot{\footnotesize\color{gray} HMDA 2024 Mortgage Lending Big Data Analysis | Pipeline v3.0.2}
+\rfoot{\footnotesize\color{gray} Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\twocolumn[
+  \begin{center}
+    {\LARGE\bfseries\color{navy} 2024 HMDA Mortgage Lending Big Data Analysis}\par\vspace{4pt}
+    {\small\color{gray} Technical Report $\cdot$ Dual-Engine Big Data \& Financial Analytics (Pandas \& PySpark) | Pipeline v3.0.2}
+  \end{center}
+  \vspace{2pt}
+  \noindent\rule{\textwidth}{0.8pt}
+  \vspace{4pt}
+]
+
+\section{Executive Summary}
+We analyze the complete 2024 Home Mortgage Disclosure Act (HMDA) Public One-Year Loan/Application Register~\cite{cfpb_hmda} (\textbf{12,259,199} HMDA records across \textbf{99} columns, \textbf{4.637 GB} raw CSV, SHA-256 prefix \texttt{223da0f8d882436e...}). Using a dual-engine architecture (Pandas 3.0.5~\cite{pandas} and PySpark 3.5.3~\cite{spark}) with cache-manifest verification, we clean and persist 39 analytical fields into Parquet (0.217 GB, 21.3x smaller than the 99-column CSV) and evaluate underwriting denials (RQ1), loan pricing (RQ2), geographic and lender heterogeneity (RQ3), denial-reason stratification (RQ4), multi-workload engine scalability, and retrospective predictive modeling.
+
+Among \textbf{8,661,779} decided applications (Sample A: originated, approved-not-accepted, or denied), the headline denial rate is \textbf{24.28\%} (2,103,462 denied; 6,197,085 originated). Denial risk is non-monotonic across DTI bands and jumps sharply in the analytical DTI $\ge$ 50\% band (Home Purchase denial rises from \textbf{10.68\%} at DTI $<$ 36\%, dipping to \textbf{7.90\%} at 36--43\%, to \textbf{43.59\%} at DTI $\ge$ 50\%), while among principal-residence, strict-consumer, First-Lien Home Purchase loans with terms of at least 300 months, VA (\textbf{6.153\%}) and FHA (\textbf{6.272\%}) show lower mean contract rates than Conventional (\textbf{6.739\%}). Dual-engine audits pass within metric-specific tolerances across all \textbf{11 analytical groups} (15,608 checks across C0a--C5b, including 18 independent-cleaning aggregate checks on first 1M raw rows and ~1,005,106 seeded random raw rows, plus 4,910 lenders, 51 states/DC, 16 DTI$\times$purpose cells, 16 pricing cells, and 4 quartile groups; tolerances: 0 for counts, $10^{-4}$ for C0 means, $10^{-6}$ for rates/percentages, \$1 for C3 state loan amounts, $10^{-8}$ for weight coverage, and \texttt{atol=1e-9} for edge cases; max observed diff in C0a--C5b is 1.074e-11), C6 across both Spark configurations, and Workload B/C outer-key parity (0 mismatches).
+
+\section{Research Objective, Financial Motivation \& Questions}
+This study investigates how borrower financial characteristics, loan structures, and geographic and institutional differences are associated with mortgage application outcomes and loan pricing in the 2024 HMDA dataset~\cite{cfpb_hmda,cfpb_fig}.
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{Main Research Question:} How do borrower and loan characteristics relate to mortgage lending outcomes, and how effectively can Pandas and PySpark produce equivalent analytical results at scale?
+  \item \textbf{RQ1:} How do denial rates vary across debt-to-income (DTI) bands and loan purposes?
+  \item \textbf{RQ2:} How do interest rates and APR spreads differ across mortgage programs and loan characteristics?
+  \item \textbf{RQ3:} How do mortgage lending outcomes vary across U.S.\ states and financial institutions (LEIs)?
+  \item \textbf{RQ4:} How do reported denial reasons differ across applicant income quartiles?
+\end{itemize}
+
+\section{Dataset Description, Data Engineering \& Scope Sensitivity}
+Each row in the 2024 HMDA Public LAR represents a single mortgage application or purchased loan~\cite{cfpb_fig}. We audit missingness and domain validity for \textbf{13 core analytical fields}, inspect the full \textbf{99-column raw schema}, and perform structured-JSON SHA-256 duplicate fingerprinting across all 99 attributes. Because public HMDA omits unique loan identifiers and rounds loan/property amounts (\$10k) and income (\$1k), the \textbf{26,755} excess duplicate rows (0.22\% across 20,229 groups) are retained; excluding them changes Sample A's denial rate negligibly (24.28\% vs.\ 24.26\%). Within the originated-loan cohort, the maximum reported loan amount is approximately \textbf{\$2.65 billion}, and income (in thousand USD) reaches 100,000,000 thousand USD (\$100 billion as reported); therefore, robust descriptive statistics (median, IQR) and scope sensitivity analyses are used. The prepared 39-column Parquet dataset is approximately \textbf{21.3 times smaller} than the original 99-column CSV (0.217 GB vs.\ 4.637 GB), reflecting column selection, typed columnar encoding, and Snappy compression together.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Analytical Cohort Definitions (Note: rows represent cohort subsets rather than strictly sequential filters; Sample A valid-DTI 7,719,700 exceeds Figure 1's 6,671,020 because Figure 1 restricts to the four principal loan purposes).}
+\begin{tabular}{lrrl}
+\toprule
+Analytical Cohort & Rows After & Excluded & Definition / Rule \\
+\midrule
+  Raw rows (2024 filter) & 12,259,199 & 0 & activity\_year == 2024 \\
+  Main outcome sample 1/2/3 & 8,661,779 & 3,597,420 & action\_taken in {1,2,3} \\
+  Originated (pricing sample) & 6,197,085 & 6,062,114 & action\_taken == 1 \\
+  Denied (reason sample) & 2,103,462 & 10,155,737 & action\_taken == 3 \\
+  Main sample with valid DTI & 7,719,700 & 942,079 & dti\_group is not null \\
+  Denied with positive income & 1,950,330 & 153,132 & income > 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering\scriptsize
+\caption{HMDA Scope Sensitivity (1 = business/open-end/reverse, 2 = standard consumer/closed-end/forward, 1111 = exempt). Max originated loan drops across the three tiers: \$2.65B (Unfiltered) $\to$ \$710.3M ($!=$1) $\to$ \$80.0M ($==$2). Restricting strict consumer to $\le$\$5M removes 1,809 Sample A applications (1,284 originated $>$\$5M with median LTV 0.65 [65\%], plus 525 non-originated $>$\$5M).}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Analytical Scope & Sample A (N) & Denial \% & Mean Orig & Med Orig & Max Orig & $>$\$5M N (Med LTV) & DC Mean \\
+\midrule
+  Full HMDA 2024 (Unfiltered) & 8,661,779 & 24.28\% & \$329,384 & \$235,000 & \$2.65B & 8,604 (0.64) & \$707,447 \\
+  Excl. Flagged Non-Standard (!=1, 1-4u) & 6,316,116 & 21.29\% & \$332,220 & \$275,000 & \$710.3M & 1,386 (0.65) & \$608,004 \\
+  Strict Consumer Closed-End (==2, 1-4u) & 6,074,399 & 21.60\% & \$336,648 & \$275,000 & \$80.0M & 1,284 (0.65) & \$606,674 \\
+  Strict Consumer <= \$5M (==2, 1-4u) & 6,072,590 & 21.60\% & \$334,528 & \$275,000 & \$5.0M & 0 (---) & \$602,649 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Descriptive Analysis: RQ1 \& RQ2}
+\subsection{RQ1: Underwriting Denial Rates by DTI Band and Loan Purpose}
+Across 6,671,020 valid-DTI applications in the four principal purposes, denial rates follow a non-monotonic pattern: moderate at $<$36\% (Home Purchase: \textbf{10.68\%}), lowest at 36--43\% (Home Purchase: \textbf{7.90\%}; Refinancing: \textbf{14.77\%}), and surging in the analytical \textbf{DTI $\ge$ 50\%} band (Home Purchase: \textbf{43.59\%}; Home Improvement: \textbf{78.37\%}). Higher denial at $<$36\% than at 36--43\% (consistent with adjusted logit OR $< 1$ for 36--43\% and 44--49\% vs.\ $<$36\%) may partly reflect smaller loan requests, product composition, or unobserved credit scores. Moreover, \textbf{DTI Unknown (NA/Exempt)} applications (942,079 Sample A rows) exhibit a \textbf{26.73\%} denial rate vs.\ \textbf{23.99\%} for DTI Known, indicating reporting selection between known-DTI and missing-DTI applications. In Conventional First-Lien Home Purchase, DTI $\ge$ 50\% reaches \textbf{84.77\%}; across all purposes at DTI $\ge$ 50\%, Conventional denial is \textbf{79.60\%} vs.\ FHA \textbf{28.72\%} and VA \textbf{23.21\%}. This surge is consistent with automated underwriting DTI thresholds such as Fannie Mae Desktop Underwriter's 50\% limit~\cite{fannie,regz}; HMDA alone cannot isolate product mix from unobserved credit scores (FICO) and reserves.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.88\textwidth]{F1_rq1_denial_by_dti_purpose.png}
+\caption{Decision-conditional denial rates across analytical DTI bands by loan purpose ($n = 6,671,020$ valid-DTI applications across the four principal purposes in Sample A).}
+\end{figure*}
+
+\subsection{RQ2: Controlled Principal-Residence First-Lien Home Purchase ($\ge$ 300 Months)}
+\begin{table*}[t]\centering\scriptsize
+\caption{Controlled Pricing Cohort (Principal Residence [\texttt{occupancy\_type==1}], Strict Consumer Closed-End [\texttt{==2}], First-Lien Home Purchase, Term $\ge$ 300 Months).}
+\begin{tabular}{lrrrrr}
+\toprule
+Loan Program & Total N & Valid Rate N (Cov\%) & Mean Rate (\%) & Med Rate (\%) & Mean Spread (Cov\%) \\
+\midrule
+  Conventional & 1,842,502 & 1,841,544 (99.9\%) & 6.739 & 6.625 & 0.278 (99.2\%) \\
+  FHA & 599,789 & 599,665 (100.0\%) & 6.272 & 6.250 & 0.411 (98.9\%) \\
+  VA & 309,669 & 309,632 (100.0\%) & 6.153 & 6.250 & -0.368 (98.2\%) \\
+  USDA/RHS & 31,514 & 31,493 (99.9\%) & 6.355 & 6.490 & 0.270 (97.7\%) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+Within the controlled principal-residence, strict-consumer cohort (Table 3), VA (6.153\%) and FHA (6.272\%) show lower mean note rates than Conventional (6.739\%), while FHA carries a higher APR spread (0.411 pp), which may partly reflect mortgage insurance premiums included in APR. Comparing before vs.\ after adding occupancy and strict-consumer controls, the Conventional--FHA mean note-rate gap narrows by ~0.07 pp (from 0.537 pp [6.812\% vs.\ 6.275\%] to 0.467 pp [6.739\% vs.\ 6.272\%]), indicating that non-principal-residence and non-standard loans explain part---though not all---of the gap. Figure 2 shows the broader contract interest-rate distributions across loan programs among originated loans in the four principal loan-purpose categories, where Conventional's wider upper tail may partly reflect investor, second-home, and junior-lien segments alongside unobserved credit tiers and discount points. Financially, government-backed programs (FHA, VA, USDA/RHS) transfer default risk to federal agencies and serve lower-down-payment or veteran borrowers; their lower note rates are partly offset by upfront/annual mortgage insurance premiums (FHA MIP) or VA funding fees, explaining why FHA carries a higher APR spread despite a lower note rate.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{F2_rq2_interest_rate_by_loan_type.png}
+\caption{Distribution of reported contract interest rates across loan programs among originated loans in the four principal loan-purpose categories. Boxes represent the interquartile range, while whiskers represent the 10th and 90th percentiles.}
+\end{figure}
+
+\section{Diagnostic Analysis: RQ3 Geography \& Lender Heterogeneity}
+\subsection{State-Level Variation \& Direct Standardization (50 U.S.\ States + DC)}
+Excluding territories and missing codes, denial rates span \textbf{14.29\% (ND)} to \textbf{30.23\% (LA)}, and unfiltered Sample A mean originated loans span \textbf{\$187,022 (IA)} to \textbf{\$707,447 (DC)} (note DC's unfiltered mean is pulled upward by commercial/multifamily loans and drops to \$602,649 under strict consumer $\le$\$5M, Table 2; median originated amounts are less sensitive to outliers, spanning \textbf{\$135,000 (IA)} to \textbf{\$455,000 (DC)}). Direct standardization against the national valid-DTI and 4-purpose composition (minimum weight coverage \textbf{100.0000\%}) shifts Hawaii (29.72\% $\to$ 21.57\%), Florida (29.02\% $\to$ 23.76\%), and Louisiana (30.23\% $\to$ 30.85\%); the differences are descriptive and do not establish causal effects. Cross-state Spearman correlation ($r = 0.583$, $n = 51$, $p = 7.24e-06$) may be influenced by shared application pools and group composition.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Top 5 and Bottom 5 States by Raw Denial Rate vs.\ Matched-Cohort Raw Rate and Direct-Standardized Rate (50 States + DC). Full Raw \% uses all of Sample A, whereas Matched Raw \% and Std.\ \% use the exact same valid-DTI, 4-purpose cohort, isolating pure reweighting.}
+\begin{tabular}{lrrrrr}
+\toprule
+State & Sample A N & Full Raw \% & Matched Raw \% & Standardized \% & Weight Cov \% \\
+\midrule
+  LA & 96,706 & 30.23\% & 30.33\% & 30.85\% & 100.000\% \\
+  MS & 77,049 & 30.22\% & 29.78\% & 30.71\% & 100.000\% \\
+  HI & 24,196 & 29.72\% & 24.77\% & 21.57\% & 100.000\% \\
+  FL & 714,753 & 29.02\% & 25.23\% & 23.76\% & 100.000\% \\
+  WV & 39,891 & 28.25\% & 26.82\% & 29.32\% & 100.000\% \\
+  WI & 173,562 & 17.14\% & 15.08\% & 17.48\% & 100.000\% \\
+  SD & 19,775 & 17.05\% & 14.97\% & 17.30\% & 100.000\% \\
+  MN & 141,568 & 16.90\% & 14.09\% & 17.91\% & 100.000\% \\
+  IA & 83,572 & 15.92\% & 14.43\% & 19.24\% & 100.000\% \\
+  ND & 15,704 & 14.29\% & 12.84\% & 16.78\% & 100.000\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.82\textwidth]{F14_us_state_denial_choropleth.png}
+\caption{U.S.\ state tile choropleth of 2024 HMDA decision-conditional denial rates across 50 states and DC.}
+\end{figure*}
+
+\subsection{Institutional Heterogeneity Across Lenders (LEI)}
+Across 934 lenders with $\ge$1,000 Sample A applications (out of 4,910 LEIs in Sample A), the unweighted median institution-level denial rate is \textbf{15.2\%}, whereas the application-weighted denial rate across those same 934 lenders is \textbf{25.31\%}. Differences in weighting and lender composition contribute to the gap relative to the 24.28\% national rate; as a research hypothesis, dispersion across lenders may also reflect specialization across prime, FHA/VA, and non-QM segments.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{F15_lender_denial_dispersion.png}
+\caption{Distribution of decision-conditional denial rates across 934 reporting institutions with at least 1,000 applications in Sample A, out of 4,910 reporting institutions. The dashed vertical line indicates the unweighted median institution-level denial rate of 15.2\%.}
+\end{figure}
+
+\subsection{RQ4: Reported Denial Reasons by Applicant Income Quartile}
+Among \textbf{1,950,330} denied applications with positive income (Q1 (0, \$51k], Q2 (\$51k, \$82k], Q3 (\$82k, \$131k], Q4 $>$ \$131k), \textbf{Debt-to-income ratio} is cited in \textbf{52.38\%} of Q1 denials vs.\ \textbf{24.98\%} of Q4 denials, whereas \textbf{Collateral} rises from \textbf{10.40\%} (Q1) to \textbf{23.02\%} (Q4) and \textbf{Credit application incomplete} rises from \textbf{7.98\%} (Q1) to \textbf{16.44\%} (Q4). Percentages are conditional on denied applications, multiple reasons per application are permitted (the share citing at least one valid code 1--9 is 98.5\% in Q1 to 99.0\% in Q4), and loan-purpose mix differs across quartiles.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.86\textwidth]{F6_rq4_denial_reasons_by_income_quartile.png}
+\caption{Percentage of denied applications citing each reported denial reason across positive-income quartiles among denied applicants. Each reason is counted at most once per application. Percentages may sum to more than 100\% because an application can have multiple reported denial reasons.}
+\end{figure*}
+
+\section{Multivariate Diagnostic Logistic Regression (400,000-Row Subsample)}
+We fit a logistic regression on a \textbf{400,000-row random sample} (drawn with \texttt{random\_state=42} from \textbf{6,130,823} out of 8,661,779 decided applications [\textbf{70.8\%}] meeting all complete-case criteria: valid DTI, 4 loan types, 4 purposes, 4 Census regions, \texttt{lien\_status} $\in \{1, 2\}$, \texttt{income} $> 0$, $0 <$ CLTV $\le 200$, and non-missing LEI; findings apply to this eligible pool). Standard errors are \textbf{clustered by lending institution} (2,611 LEIs). The model achieves \textbf{McFadden Pseudo-$R^2$ = 0.2095} and in-sample \textbf{AUC = 0.7872}; \textbf{DTI $\ge$ 50\%} carries an adjusted Odds Ratio of \textbf{7.871} (LEI-clustered 95\% CI [6.572, 9.426]), and a second 400,000-row random subsample (\texttt{seed=123}) yields OR = 7.910 (Pseudo-$R^2$ = 0.2117), confirming stability. Here \texttt{log\_income} denotes $\ln(1 + \text{income})$ in thousand USD.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Multivariate Diagnostic Logistic Regression Odds Ratios (Reference: Home Purchase, Conventional, DTI $<$ 36\%, First-Lien, Northeast; Census region dummies included in model, omitted here for brevity).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Covariate (vs.\ Reference) & Beta & Odds Ratio & LEI-Clustered 95\% CI \\
+\midrule
+  dti\_>=50\% & 2.063 & 7.871 & [6.572, 9.426] \\
+  purpose\_Home Improvement & 1.734 & 5.664 & [4.743, 6.764] \\
+  purpose\_Cash-out Refinance & 1.509 & 4.522 & [3.421, 5.976] \\
+  purpose\_Refinancing & 1.197 & 3.312 & [2.684, 4.086] \\
+  dti\_44-49\% & -0.114 & 0.892 & [0.801, 0.994] \\
+  dti\_36-43\% & -0.278 & 0.758 & [0.698, 0.823] \\
+  type\_FHA & -0.635 & 0.530 & [0.414, 0.678] \\
+  type\_VA & -0.970 & 0.379 & [0.269, 0.534] \\
+  type\_USDA/RHS & -0.082 & 0.921 & [0.673, 1.261] \\
+  log\_income & -0.435 & 0.647 & [0.596, 0.702] \\
+  cltv\_10pct & 0.088 & 1.092 & [1.059, 1.127] \\
+  is\_junior\_lien & -0.186 & 0.830 & [0.714, 0.964] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Dual-Implementation Architecture \& Correctness Validation}
+Cleaning and all four Research Questions are implemented in both \textbf{Pandas}~\cite{pandas} and \textbf{PySpark}~\cite{spark}. Independent raw-CSV cleaning parity is verified via an expanded \textbf{14-row edge-case unit test} (13 surviving 2024 rows $\times$ 39 columns = 507 cells, covering all analytical DTI bands, boundary values [36, 43, 44, 49], and selected missing/unmapped cases, 0 mismatches + business-rule assertions), \textbf{C0a on the first 1,000,000 raw records}, and \textbf{C0b on a ~1,005,106-row seeded random raw sample} (max diff 0.0). Checks \textbf{C1--C5b} verify analytical equivalence on the shared Spark-generated Parquet within metric-specific tolerances (max observed diff 1.074e-11), alongside outer-key parity for both Spark configurations in C6 and Workloads B/C.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Dual-Implementation Equivalence Audit Summary (All Audits PASS).}
+\begin{tabular}{llrr}
+\toprule
+Equivalence Audit & Scope / Checks & Max Abs Diff & Status \\
+\midrule
+  Edge-Case Unit Test (14 rows) & 13$\times$39 = 507 cells + rules (atol 1e-9) & 0 & PASS \\
+  C0a independent cleaning (first 1M raw) & 9 checks (9 keys; tol 0 / 1e-4) & 0.00e+00 & PASS \\
+  C0b independent cleaning (1M random) & 9 checks (9 keys; tol 0 / 1e-4) & 0.00e+00 & PASS \\
+  C1 record counts & 4 checks (4 keys; tol 0) & 0.00e+00 & PASS \\
+  C2 RQ1 denial & 48 checks (16 keys; tol 0 / 1e-6) & 0.00e+00 & PASS \\
+  C3 RQ3 state + diagnostics & 440 checks (55 keys; tol 0 / 1e-6 / \$1) & 0.00e+00 & PASS \\
+  C3b RQ3 standardization & 153 checks (51 keys; tol 1e-6 / 1e-8) & 3.55e-15 & PASS \\
+  C3c LEI parity & 14,730 checks (4,910 keys; tol 0 / 1e-6) & 0.00e+00 & PASS \\
+  C4 RQ2 pricing & 144 checks (16 keys; tol 0 / 1e-6 / 1e-5) & 1.07e-11 & PASS \\
+  C4b RQ2 controlled & 32 checks (4 keys; tol 0 / 1e-6) & 4.00e-12 & PASS \\
+  C5 RQ4 reasons & 36 checks (36 keys; tol 0 / 1e-6) & 0.00e+00 & PASS \\
+  C5b RQ4 cutoffs & 3 checks (3 keys; tol 1e-6) & 0.00e+00 & PASS \\
+  C6 Workload A (local[4] \& local[*]) & 6 config-scales (3,852 checks; tol 0) & 0.00e+00 & PASS \\
+  Benchmark B: Percentile + Join & 1,296 outer checks (324 groups; tol 0 / 1e-6) & 0.00e+00 & PASS \\
+  Benchmark C: End-to-End Read + Agg & 648 outer checks (324 groups; tol 0) & 0.00e+00 & PASS \\
+  Benchmark C vs A (100\% Sanity) & 648 outer checks (324 groups; tol 0) & 0.00e+00 & PASS \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Performance \& Scalability Benchmarking}
+Pandas operates on in-RAM categorical DataFrames (no \texttt{.collect()}); Spark uses \texttt{.cache()} and timed results include \texttt{.collect()}. Workload A runs 1 warm-up + 5 repeats (\texttt{tracemalloc} measured separately); Workloads B and C run full warm-up + 3 repeats. Cold subprocess Spark + JVM startup took \textbf{13.153s}, while in-process \texttt{SparkSession} creation took 0.068s (\texttt{local[4]}) and 0.065s (\texttt{local[*]}). Across 4$\times$ rows in Workload A, Pandas increased 3.90x (0.136s $\to$ 0.529s) and was faster than Spark \texttt{local[*]} at 100\% (0.529s vs.\ 0.732s); PySpark \texttt{local[*]} increased 1.62x (0.452s $\to$ 0.732s), while \texttt{local[4]} with 64 shuffle partitions for 324 groups (0.610s $\to$ 0.945s) is over-partitioned. On Workload B (application counts, **exact** median \texttt{percentile}, and mean loan amount by state and loan purpose joined with state totals---no standard deviation), Pandas was faster (3.56x, 0.990s vs.\ 3.520s); replacing exact \texttt{percentile} with \texttt{percentile\_approx(..., 10000)} on Spark measured \textbf{6.272s} (6.08--6.42s, Pandas 6.34x) with median accuracy across 324 groups: max diff \$15,375,000.00, mean diff \$49,429.01 (94.4\% exact match). On Workload C (Parquet read + agg), Pandas took 0.714s vs.\ Spark 0.773s. On Workload C' (single-pass 4.637 GB raw CSV read, 39-column cleaning, and Parquet write across 12,259,199 rows; row-count and schema parity verified, with Pandas run before Spark so OS page-cache effects may favor Spark), chunked Pandas (\texttt{chunksize=500,000}) took 193.2s (RSS 2192.8 MB) vs.\ PySpark \texttt{local[*]} 142.9s (RSS 4360.9 MB). Note: PySpark 3.5.3 emits a compatibility warning with \texttt{pandas >= 3.0.0}, while all parity audits pass. \textit{Pandas Traced Python Memory Allocation} was 264.4 MB; environmental RSS snapshots (3406.5 MB / 3607.7 MB) are not isolated peak RAM comparisons.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Multi-Workload Benchmark Summary (8.66M Sample A Rows, Warm-Up Excluded).}
+\begin{tabular}{lrrrrl}
+\toprule
+Workload / Scale & Rows & Pandas (s) & Spark local[*] (s) & Spark local[4] (s) & Faster Method \\
+\midrule
+  WL-A: 25\% & 2,165,445 & 0.136 & 0.452 & 0.610 & Pandas \\
+  WL-A: 50\% & 4,330,890 & 0.298 & 0.505 & 0.671 & Pandas \\
+  WL-A: 100\% & 8,661,779 & 0.529 & 0.732 & 0.945 & Pandas \\
+  WL-B: Percentile + Join & 8,661,779 & 0.990 (0.97--1.15) & 3.520 (3.48--3.70) & --- & Pandas (3.56x) \\
+  WL-B: ApproxPct(10k) & 8,661,779 & 0.990 (0.97--1.15) & 6.272 (6.08--6.42) & --- & Pandas (6.34x) \\
+  WL-C: Parquet Read+Agg & 8,661,779 & 0.714 (0.70--0.75) & 0.773 (0.71--0.79) & --- & Pandas \\
+  WL-C': Raw 4.6GB CSV & 12,259,199 & 193.2 & 142.9 & --- & Spark \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{F7_benchmark_scalability_speedup.png}
+\caption{Workload A scaling across 25\%/50\%/100\% (left) and relative speedup $T(\text{Pandas})/T(\text{Spark})$ (right) for \texttt{local[4]} (64p) and \texttt{local[*]} (16p).}
+\end{figure}
+
+\section{Optional Predictive Analysis: Classification \& Pricing Regression}
+Using a seeded random sample from Sample A (1,000,000 rows, split 70\% train / 15\% validation / 15\% test), we train Logistic Regression and HistGradientBoosting~\cite{sklearn} excluding post-decision fields. Classification thresholds were selected exclusively on validation; retrospective HMDA reporting limitations remain and the model is not intended for live credit deployment. Gradient Boosting achieves \textbf{ROC-AUC = 0.8617} and \textbf{Average Precision (AP) = 0.7489} (Table 8, Figure 7; held-out confusion matrix at the validation F1 threshold: TN=103,452, FP=10,063, FN=13,286, TP=23,199, Recall=63.59\%, Precision=69.75\%). Using matched \texttt{min\_frequency=0.001} and cohort-matched baselines (Full 150,000 = 0.8617; Known-DTI 133,516 = 0.8632), sensitivity checks show: (a) known DTI only = 0.8646 (+0.0014), (b) drop CLTV = 0.8521 (-0.0096), (c) drop property value = 0.8583 (-0.0034), (d) known DTI + drop CLTV \& property value = 0.8455 (-0.0176), (e) drop ALL three (\texttt{dti\_group}, CLTV, property value) on full 150k = 0.7935 (-0.0682), and (f) \texttt{GroupShuffleSplit} by LEI (unseen lenders) = 0.8386 (-0.0231) --- indicating feature-timing leakage and lender-specific heterogeneity cannot be ruled out.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Held-Out Test Classification Metrics (150,000 Test Rows; Thresholds Tuned on Validation; All-Positive Baseline (F1) predicts all-positive under F1 threshold tuning, yielding 24.32\% accuracy equal to positive prevalence).}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & ROC-AUC & Average Precision & Brier & Accuracy & F1 \\
+\midrule
+  Majority Baseline (all 0) & 0.5000 & 0.2432 & 0.2432 & 75.68\% & 0.0000 \\
+  All-Positive Baseline (F1) & 0.5000 & 0.2432 & 0.1841 & 24.32\% & 0.3913 \\
+  Logistic Regression & 0.7935 & 0.6148 & 0.1373 & 78.81\% & 0.5598 \\
+  Gradient Boosting & 0.8617 & 0.7489 & 0.1102 & 84.43\% & 0.6652 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.88\textwidth]{F8_predictive_model_evaluation.png}
+\caption{Held-out test-set ROC, Precision--Recall, and calibration curves for retrospective mortgage denial classification.}
+\end{figure*}
+
+For originated loans in the sampled dataset with reported interest rates in $(0.5, 15]$, \texttt{HistGradientBoostingRegressor} achieves a held-out test \textbf{$R^2$ of 0.5585}, \textbf{RMSE of 1.0333 pp} (vs.\ mean baseline 1.5552 pp), and \textbf{MAE of 0.6998 pp}. The regression uses an \textbf{80/20 train--test split}; the findings are conditional on the selected pricing cohort. An OLS regression with HC3 heteroskedasticity-robust standard errors~\cite{statsmodels} ($n = 120,000$, different sample design from GBR's 80/20 split) achieves $R^2 = 0.3786$ (max VIF $= 2.56 < 5$ across the 5 numeric predictors, excluding categorical dummies); key HC3 coefficients show lower note rates for VA (-0.921 pp), FHA (-0.738 pp), and USDA/RHS (-0.595 pp), alongside negative income (+0.186) and positive CLTV (+0.0040 per pp) associations.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.90\textwidth]{F9_predictive_feature_drivers.png}
+\caption{Classification feature importance measured by the decrease in test-set ROC-AUC after feature permutation across all 150,000 held-out test rows (3 repeats, left), and the distribution of held-out interest-rate regression residuals measured in percentage points (right).}
+\end{figure*}
+
+\section{Financial and Policy Implications}
+For \textbf{lenders}, the substantial association between high reported DTI ($\ge$50\%) and denial outcomes highlights the importance of monitoring borrower debt burdens and loan-product composition; however, underwriting decisions should not be based on DTI alone given unobserved credit scores. For \textbf{borrowers}, differences in reported denial reasons across income quartiles illustrate the relevance of repayment capacity, credit history, and collateral conditions. \textbf{Financial analysts} should distinguish between strict consumer mortgages and broader HMDA lending activities (Table 2), as well as between contract note rates and Regulation Z APR spreads. For \textbf{policymakers}, geographic and institutional variation may help target affordability monitoring, though observed differences cannot establish discrimination or causal effects.
+
+\section{Methodological Limitations}
+\begin{enumerate}\setlength\itemsep{2pt}
+  \item \textbf{Omitted Credit-Risk Variables \& Sample Selection:} Public HMDA omits credit scores (FICO), liquid reserves, and lender overlays; observed associations are not causal effects or evidence of discrimination. Moreover, Sample A excludes \texttt{action\_taken} 4 (Withdrawn) and 5 (Incomplete); these applications are not treated as denials here, and their outcomes cannot be inferred from the data. Additionally, 942,079 Sample A rows missing DTI are excluded from Figure 1 and the diagnostic logit.
+  \item \textbf{Reporting Masking \& DTI Top-Coding:} Loan/property values are rounded to \$10k, income to \$1k, and while HMDA reports both \texttt{50\%-60\%} and \texttt{>60\%}, only \texttt{>60\%} is top-coded.
+  \item \textbf{Cross-State Correlation (RQ3):} Spearman correlation ($r = 0.583$, $n = 51$, $p = 7.24e-06$) may be influenced by group composition and shared state pools.
+  \item \textbf{Single-Node Benchmark Scope, Variance \& Environment:} Benchmarks ran on one 16-core, 16.8 GB RAM workstation and exhibit substantial run-to-run variance across sessions due to background OS load, thermal throttling, and page-cache state; Workload C' ran as a single pass after Pandas without repeats. Multi-terabyte or multi-node clusters would shift I/O and shuffle trade-offs. PySpark 3.5.3 emits a compatibility warning with \texttt{pandas >= 3.0.0}, while all parity checks pass.
+\end{enumerate}
+
+\section{Conclusion}
+Across 12,259,199 2024 HMDA records, underwriting denials concentrate sharply in the analytical DTI $\ge$ 50\% band (adjusted OR = 7.871, LEI-clustered 95\% CI [6.572, 9.426]), government-guaranteed programs show lower contract note rates within the selected originated cohort, reported denial reasons shift across income quartiles, and institutional denial rates vary widely across lenders. All 15,608 checks across C0a--C5b passed their metric-specific tolerances (max observed diff 1.074e-11) across edge cases, 1M-row independent cleaning (first 1M + seeded random), shared-Parquet audits, and benchmark Workloads A--C'.
+
+\begin{thebibliography}{9}
+\bibitem{cfpb_hmda} Consumer Financial Protection Bureau (CFPB) \& FFIEC. (2024). \textit{2024 HMDA Public One-Year National Loan-Level Dataset (LAR)}. \url{https://ffiec.cfpb.gov/data-publication/one-year-national-loan-level-dataset/2024}
+\bibitem{cfpb_fig} Consumer Financial Protection Bureau (CFPB). (2024). \textit{HMDA Filing Instructions Guide (FIG)} (\url{https://ffiec.cfpb.gov/documentation/fig/2024/overview}) and \textit{Public LAR Data Fields} (\url{https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields}).
+\bibitem{fannie} Fannie Mae. \textit{Selling Guide: B3-6-02, Debt-to-Income Ratios} (50\% DU limit; accessed April 2025). \url{https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios}
+\bibitem{regz} Consumer Financial Protection Bureau (CFPB). \textit{Regulation Z (12 CFR \S 1026.43) --- Minimum Standards for Transactions Secured by a Dwelling}. \url{https://www.consumerfinance.gov/rules-policy/regulations/1026/43/}
+\bibitem{mckinney} McKinney, W. (2010). Data Structures for Statistical Computing in Python. \textit{Proc.\ 9th Python in Science Conf.}, 56--61.
+\bibitem{pandas} The pandas development team. \textit{pandas v3.0.5 Documentation}. \url{https://pandas.pydata.org/docs/}
+\bibitem{spark} Zaharia, M., et al. (2016). Apache Spark: A Unified Engine for Big Data Processing. \textit{Commun.\ ACM}, 59(11), 56--65. \url{https://dl.acm.org/doi/10.1145/2934664}
+\bibitem{sklearn} Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. \textit{JMLR}, 12, 2825--2830. \url{https://jmlr.org/papers/v12/pedregosa11a.html}
+\bibitem{statsmodels} Seabold, S., \& Perktold, J. (2010). Statsmodels: Econometric and Statistical Modeling with Python. \textit{Proc.\ 9th Python in Science Conf.}, 92--96.
+\bibitem{munnell} Munnell, A.\ H., Tootell, G.\ M.\ B., Browne, L.\ E., \& McEneaney, J. (1996). Mortgage Lending in Boston: Interpreting HMDA Data. \textit{American Economic Review}, 86(1), 25--53.
+\bibitem{bhutta} Bhutta, N., \& Hizmo, A. (2021). Do Minorities Pay More for Mortgages? \textit{Review of Financial Studies}, 34(2), 763--789.
+\bibitem{bartlett} Bartlett, R., Morse, A., Stanton, R., \& Wallace, N. (2022). Consumer-Lending Discrimination in the FinTech Era. \textit{Journal of Financial Economics}, 143(1), 30--56.
+\end{thebibliography}
+
+\appendix
+\section{Data Quality \& Distribution Diagnostics}
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{F10_missingness_by_action.png}
+\caption{Missingness rates across core analytical fields stratified by HMDA \texttt{action\_taken} category. Withdrawn (4) and Incomplete (5) files show ~100\% missing DTI/CLTV, while originated loans (1) retain 96.4\% rate coverage; missingness is structurally tied to application stage.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{F11_loan_amount_income_distribution.png}
+\caption{$\log_{10}$-transformed distributions of requested loan amount (left) and reported income (right) in Sample A. Both distributions are strongly right-skewed (median \$205k loan / \$105k income; P90 \$545k / \$263k), motivating medians, IQRs, and scope sensitivity checks.}
+\end{figure}
+\end{document}

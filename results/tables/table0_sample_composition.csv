@@ -1,0 +1,9 @@
+action_taken,count,share_pct,description,sample
+1,6197085,50.55048866,Loan originated,Main outcome sample
+2,361232,2.94661992,Approved but not accepted,Main outcome sample
+3,2103462,17.15823358,Denied,Main outcome sample
+4,1538273,12.54790790,Withdrawn by applicant,Reported separately
+5,581940,4.74696593,File closed for incompleteness,Reported separately
+6,1276504,10.41262158,Purchased loan,Reported separately
+7,47312,0.38593060,Preapproval denied,Reported separately
+8,153391,1.25123183,"Preapproval approved, not accepted",Reported separately

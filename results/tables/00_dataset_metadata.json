@@ -1,0 +1,11 @@
+{
+  "pipeline_version": "3.0.2",
+  "reporting_year": 2024,
+  "file_name": "2024_public_lar_one_year_csv.csv",
+  "file_size_bytes": 4636628799,
+  "file_size_gb": 4.637,
+  "sha256": "223da0f8d882436e95e03b3af3e41efa9cc1538683d4a912ab0b667d2ffa10aa",
+  "rows": 12259199,
+  "columns": 99,
+  "inspection_seconds": 384.2
+}

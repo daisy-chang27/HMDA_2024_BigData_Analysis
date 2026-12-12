@@ -1,0 +1,5 @@
+Workload,Pandas_Median_s,Pandas_Min_s,Pandas_Max_s,PySpark_Median_s,PySpark_Min_s,PySpark_Max_s,Speedup_Pandas_over_Spark
+B: Heavy Percentile + Join (8.66M cached),0.9901,0.9656,1.1517,3.5203,3.4794,3.7040,0.2813
+B-approx: Spark percentile_approx(10000) + Join (8.66M cached),0.9901,0.9656,1.1517,6.2725,6.0805,6.4236,0.1578
+C: End-to-End Parquet Read + Agg (8.66M),0.7136,0.6980,0.7519,0.7734,0.7054,0.7857,0.9226
+C': Raw 4.6GB CSV Clean + Parquet Write (12.26M),193.2107,193.2107,193.2107,142.9013,142.9013,142.9013,1.3521

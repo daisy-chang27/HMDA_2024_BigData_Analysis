@@ -1,0 +1,123 @@
+{
+  "rq1": {
+    "n_sample_a": 8661779,
+    "n_dti_unknown": 942079,
+    "n_used": 6671020,
+    "rate": {
+      "Cash-out Refinance": {
+        "<36%": 23.8483,
+        "36-43%": 19.8419,
+        "44-49%": 22.932,
+        ">=50%": 64.3094
+      },
+      "Home Improvement": {
+        "<36%": 25.4943,
+        "36-43%": 21.8902,
+        "44-49%": 26.3798,
+        ">=50%": 78.368
+      },
+      "Home Purchase": {
+        "<36%": 10.6792,
+        "36-43%": 7.9049,
+        "44-49%": 8.3662,
+        ">=50%": 43.5903
+      },
+      "Refinancing": {
+        "<36%": 15.5614,
+        "36-43%": 14.765,
+        "44-49%": 18.8979,
+        ">=50%": 71.8706
+      }
+    },
+    "range_pp": 70.46307066406308
+  },
+  "rq2": {
+    "n_originated": 5595108,
+    "rate_out_of_range": 55896,
+    "rate_coverage_pct": 95.419069658709,
+    "spread_coverage_pct": 87.55192929251768,
+    "mean_rate_by_type": {
+      "Conventional": 7.2996,
+      "FHA": 6.2849,
+      "VA": 6.0752,
+      "USDA/RHS": 6.3554
+    },
+    "median_rate_by_type": {
+      "Conventional": 6.99,
+      "FHA": 6.25,
+      "VA": 6.125,
+      "USDA/RHS": 6.49
+    }
+  },
+  "rq3": {
+    "n_states": 51,
+    "territories": [
+      "NA",
+      "PR",
+      "VI",
+      "GU"
+    ],
+    "denial_min": {
+      "state_code": "ND",
+      "n": 15704,
+      "denied": 2244,
+      "denial_rate_pct": 14.289353031074885,
+      "originated_n": 13107,
+      "mean_loan_amount_usd": 244344.6250095369,
+      "median_loan_amount_usd": 205000.0,
+      "is_state": true
+    },
+    "denial_max": {
+      "state_code": "LA",
+      "n": 96706,
+      "denied": 29234,
+      "denial_rate_pct": 30.229768576923874,
+      "originated_n": 62375,
+      "mean_loan_amount_usd": 234061.32264529058,
+      "median_loan_amount_usd": 185000.0,
+      "is_state": true
+    },
+    "amount_min": {
+      "state_code": "IA",
+      "n": 83572,
+      "denied": 13306,
+      "denial_rate_pct": 15.92160053606471,
+      "originated_n": 67749,
+      "mean_loan_amount_usd": 187021.7272579669,
+      "median_loan_amount_usd": 135000.0,
+      "is_state": true
+    },
+    "amount_max": {
+      "state_code": "DC",
+      "n": 11785,
+      "denied": 2957,
+      "denial_rate_pct": 25.09121764955452,
+      "originated_n": 8406,
+      "mean_loan_amount_usd": 707447.0616226505,
+      "median_loan_amount_usd": 455000.0,
+      "is_state": true
+    }
+  },
+  "rq4": {
+    "n_denied_with_income": 1950330,
+    "cutoffs_kusd": {
+      "q25": 51.0,
+      "q50": 82.0,
+      "q75": 131.0
+    },
+    "group_sizes": {
+      "Q1 (lowest)": 488773,
+      "Q2": 494139,
+      "Q3": 481868,
+      "Q4 (highest)": 485550
+    },
+    "top_reason_q1": "Debt-to-income ratio",
+    "top_reason_q4": "Credit history",
+    "dti_q1": 52.381371311426776,
+    "dti_q4": 24.97724230254351
+  },
+  "descriptives": {
+    "overall_denial_rate_pct": 24.284410858323678
+  },
+  "seconds": 42.4
+}

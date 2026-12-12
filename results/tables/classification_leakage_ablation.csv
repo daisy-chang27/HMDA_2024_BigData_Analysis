@@ -1,0 +1,9 @@
+variant,baseline_cohort,n_test,roc_auc,pr_auc,brier,delta_roc_auc
+Full Model (Full Test),"Full (150,000)",150000,0.861689,0.748865,0.110217,0.000000
+Full Model (Known-DTI Test Slice),"Known DTI (133,516)",133518,0.863182,0.746377,0.109414,0.000000
+(a) Known DTI only (drop dti_Unknown),"Known DTI (133,516)",133518,0.864552,0.749839,0.108565,0.001370
+(b) Drop cltv_clean,"Full (150,000)",150000,0.852071,0.727738,0.115250,-0.009618
+(c) Drop log_property_value,"Full (150,000)",150000,0.858336,0.741169,0.112063,-0.003353
+(d) Known DTI + drop CLTV & property_value,"Known DTI (133,516)",133518,0.845544,0.709604,0.117961,-0.017639
+"(e) Drop ALL: dti_group, CLTV & property_value","Full (150,000)",150000,0.793463,0.592875,0.141983,-0.068227
+(f) GroupShuffleSplit by LEI (unseen lenders),"Full (150,000)",101826,0.838585,0.613166,0.098765,-0.023104

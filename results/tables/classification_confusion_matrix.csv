@@ -1,0 +1,5 @@
+model,tn,fp,fn,tp,threshold
+Majority Baseline (all 0),113515,0,36485,0,0.5
+All-Positive Baseline (F1),0,113515,0,36485,0.24323142857142857
+Logistic Regression,97994,15521,16268,20217,0.32343840478342717
+Gradient Boosting,103452,10063,13286,23199,0.33514801228619345

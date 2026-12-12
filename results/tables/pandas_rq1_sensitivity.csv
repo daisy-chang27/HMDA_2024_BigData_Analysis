@@ -1,0 +1,17 @@
+dti_group,loan_purpose_name,n_1to5,denied_1to5,denial_rate_1to5_pct
+<36%,Cash-out Refinance,327747,78162,23.848273
+<36%,Home Improvement,378908,96600,25.494315
+<36%,Home Purchase,1273256,135974,10.679235
+<36%,Refinancing,257445,40062,15.561382
+36-43%,Cash-out Refinance,294418,58418,19.841857
+36-43%,Home Improvement,210907,46168,21.890217
+36-43%,Home Purchase,1106991,87507,7.904942
+36-43%,Refinancing,167538,24737,14.765009
+44-49%,Cash-out Refinance,238496,54692,22.932041
+44-49%,Home Improvement,139209,36723,26.379760
+44-49%,Home Purchase,1016859,85072,8.366155
+44-49%,Refinancing,117870,22275,18.897938
+>=50%,Cash-out Refinance,205917,132424,64.309406
+>=50%,Home Improvement,216938,170010,78.368013
+>=50%,Home Purchase,599322,261246,43.590257
+>=50%,Refinancing,119199,85669,71.870569

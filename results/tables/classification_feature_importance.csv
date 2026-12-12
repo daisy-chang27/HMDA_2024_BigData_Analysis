@@ -1,0 +1,16 @@
+feature,importance,sd
+cat__dti_group_>=50%,0.104281,0.000665
+cat__loan_purpose_name_Home Purchase,0.075242,0.000802
+num__cltv_clean,0.042639,0.000038
+cat__dti_group_Unknown,0.034836,0.000285
+num__log_property_value,0.031340,0.000317
+num__log_income,0.022688,0.000186
+num__loan_term,0.022224,0.000476
+cat__loan_type_name_Conventional,0.018948,0.000359
+num__log_loan_amount,0.016787,0.000325
+cat__lien_status_1,0.008119,0.000253
+cat__loan_purpose_name_Refinancing,0.004505,0.000066
+cat__loan_type_name_VA,0.002860,0.000099
+cat__occupancy_type_1,0.002138,0.000176
+cat__occupancy_type_3,0.002073,0.000072
+cat__loan_purpose_name_Other Purpose,0.001635,0.000097

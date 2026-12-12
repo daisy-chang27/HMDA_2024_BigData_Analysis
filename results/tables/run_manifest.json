@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "pipeline_version": "3.0.2",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.14.6",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "pyspark": "3.5.3",
+    "java_home": "configured",
+    "has_java": true,
+    "cpu_count": 16,
+    "ram_gb": 16.8,
+    "generated_utc": "2026-12-10T11:04:46+00:00"
+  },
+  "pipeline_version": "3.0.2",
+  "raw_sha256": "223da0f8d882436e95e03b3af3e41efa9cc1538683d4a912ab0b667d2ffa10aa",
+  "cache_mode": "verified-cache",
+  "run_status": "SUCCESS"
+}

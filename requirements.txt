@@ -1,0 +1,19 @@
+# Runtime dependencies for HMDA 2024 Big Data Analysis (Pipeline v3.0.1)
+# Verified on Windows 11 (AMD64, 16 cores, 16.8 GB RAM) with Python 3.14.6 and JDK 17.
+# Note: PySpark 3.5.3 officially targets Python 3.8-3.12 (also verified here on 3.14.6).
+
+pandas>=2.2.0
+numpy>=1.26.0
+pyarrow>=15.0.0
+pyspark==3.5.3
+py4j>=0.10.9.7
+scipy>=1.12.0
+scikit-learn>=1.4.0
+statsmodels>=0.14.0
+matplotlib>=3.8.0
+psutil>=5.9.0
+jupyter>=1.0.0
+nbconvert>=7.14.0
+ipykernel>=6.29.0
+reportlab>=4.0.0
+pymupdf>=1.24.0

@@ -1,0 +1,46 @@
+engine,config,size,rows,repeat,seconds
+Pandas,In-Memory,25%,2165445,1,0.138382
+Pandas,In-Memory,25%,2165445,2,0.136235
+Pandas,In-Memory,25%,2165445,3,0.135503
+Pandas,In-Memory,25%,2165445,4,0.133792
+Pandas,In-Memory,25%,2165445,5,0.132771
+Pandas,In-Memory,50%,4330890,1,0.316311
+Pandas,In-Memory,50%,4330890,2,0.298337
+Pandas,In-Memory,50%,4330890,3,0.307325
+Pandas,In-Memory,50%,4330890,4,0.254295
+Pandas,In-Memory,50%,4330890,5,0.270716
+Pandas,In-Memory,100%,8661779,1,0.591797
+Pandas,In-Memory,100%,8661779,2,0.543703
+Pandas,In-Memory,100%,8661779,3,0.528606
+Pandas,In-Memory,100%,8661779,4,0.508998
+Pandas,In-Memory,100%,8661779,5,0.524670
+"PySpark (local[4], 64p)",local[4],25%,2165445,1,0.613046
+"PySpark (local[4], 64p)",local[4],25%,2165445,2,0.547026
+"PySpark (local[4], 64p)",local[4],25%,2165445,3,0.609981
+"PySpark (local[4], 64p)",local[4],25%,2165445,4,0.590885
+"PySpark (local[4], 64p)",local[4],25%,2165445,5,0.610788
+"PySpark (local[4], 64p)",local[4],50%,4330890,1,0.701164
+"PySpark (local[4], 64p)",local[4],50%,4330890,2,0.597309
+"PySpark (local[4], 64p)",local[4],50%,4330890,3,0.658628
+"PySpark (local[4], 64p)",local[4],50%,4330890,4,0.670852
+"PySpark (local[4], 64p)",local[4],50%,4330890,5,0.674950
+"PySpark (local[4], 64p)",local[4],100%,8661779,1,0.945131
+"PySpark (local[4], 64p)",local[4],100%,8661779,2,0.942826
+"PySpark (local[4], 64p)",local[4],100%,8661779,3,0.941745
+"PySpark (local[4], 64p)",local[4],100%,8661779,4,0.958233
+"PySpark (local[4], 64p)",local[4],100%,8661779,5,0.949639
+"PySpark (local[*], 16p)",local[*],25%,2165445,1,0.466654
+"PySpark (local[*], 16p)",local[*],25%,2165445,2,0.410524
+"PySpark (local[*], 16p)",local[*],25%,2165445,3,0.451674
+"PySpark (local[*], 16p)",local[*],25%,2165445,4,0.440512
+"PySpark (local[*], 16p)",local[*],25%,2165445,5,0.490464
+"PySpark (local[*], 16p)",local[*],50%,4330890,1,0.549232
+"PySpark (local[*], 16p)",local[*],50%,4330890,2,0.505463
+"PySpark (local[*], 16p)",local[*],50%,4330890,3,0.499846
+"PySpark (local[*], 16p)",local[*],50%,4330890,4,0.543904
+"PySpark (local[*], 16p)",local[*],50%,4330890,5,0.500836
+"PySpark (local[*], 16p)",local[*],100%,8661779,1,0.732333
+"PySpark (local[*], 16p)",local[*],100%,8661779,2,0.733325
+"PySpark (local[*], 16p)",local[*],100%,8661779,3,0.708732
+"PySpark (local[*], 16p)",local[*],100%,8661779,4,0.719452
+"PySpark (local[*], 16p)",local[*],100%,8661779,5,0.740267

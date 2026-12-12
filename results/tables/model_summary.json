@@ -1,0 +1,108 @@
+{
+  "classification": {
+    "metrics": [
+      {
+        "model": "Baseline (prior)",
+        "roc_auc": 0.5,
+        "pr_auc": 0.242545,
+        "brier": 0.1837169229765625,
+        "log_loss": 0.5539957851223728,
+        "accuracy": 0.242545,
+        "precision": 0.242545,
+        "recall": 1.0,
+        "f1": 0.3904003476735249,
+        "threshold": 0.24254375,
+        "base_rate": 0.242545,
+        "train_roc_auc": 0.5
+      },
+      {
+        "model": "Logistic Regression",
+        "roc_auc": 0.7989382983786063,
+        "pr_auc": 0.6217374009046438,
+        "brier": 0.13561961758335037,
+        "log_loss": 0.4319432645149619,
+        "accuracy": 0.78577,
+        "precision": 0.5556603959033634,
+        "recall": 0.5827166092889979,
+        "f1": 0.5688669752465285,
+        "threshold": 0.30666791106006097,
+        "base_rate": 0.242545,
+        "train_roc_auc": 0.7984158524332903
+      },
+      {
+        "model": "Gradient Boosting",
+        "roc_auc": 0.8677599282549164,
+        "pr_auc": 0.7609041177095205,
+        "brier": 0.10685812715307842,
+        "log_loss": 0.3529978429444975,
+        "accuracy": 0.85127,
+        "precision": 0.7165477921658242,
+        "recall": 0.639943103341648,
+        "f1": 0.6760824113598746,
+        "threshold": 0.3413798615036505,
+        "base_rate": 0.242545,
+        "train_roc_auc": 0.8693607010365241
+      }
+    ],
+    "n_train": 800000,
+    "n_test": 200000,
+    "positive_rate": 0.242544
+  },
+  "regression": {
+    "metrics": [
+      {
+        "r2": 0.568298319048907,
+        "rmse_pp": 1.0170821445688392,
+        "mae_pp": 0.6929041953945906,
+        "split": "train",
+        "model": "Gradient Boosting"
+      },
+      {
+        "r2": 0.5557233144232738,
+        "rmse_pp": 1.0334391055540402,
+        "mae_pp": 0.6997721182984075,
+        "split": "test",
+        "model": "Gradient Boosting"
+      },
+      {
+        "r2": -4.6826742527983356e-07,
+        "rmse_pp": 1.5504516636605294,
+        "mae_pp": 1.1152788719213174,
+        "split": "test",
+        "model": "Mean baseline"
+      }
+    ],
+    "ols": {
+      "n": 120000,
+      "r2": 0.3760469817345483,
+      "adj_r2": 0.37588054849386976,
+      "f_pvalue": 0.0,
+      "breusch_pagan_p": 0.0,
+      "condition_number": 17172.300759508493
+    },
+    "n_used": 683081,
+    "n_train": 546464
+  },
+  "n_sample": 1000000,
+  "seconds": 162.9,
+  "features_used": [
+    "log_loan_amount",
+    "log_income",
+    "cltv",
+    "ltv",
+    "loan_term",
+    "log_property_value",
+    "loan_type_name",
+    "loan_purpose_name",
+    "lien_status",
+    "occupancy_type",
+    "dti_group",
+    "applicant_age_group",
+    "region"
+  ],
+  "features_excluded": [
+    "race/ethnicity/sex (fair-lending ethics)",
+    "action_taken & denial reasons (target leakage)",
+    "state/LEI (high cardinality; region used instead)"
+  ]
+}

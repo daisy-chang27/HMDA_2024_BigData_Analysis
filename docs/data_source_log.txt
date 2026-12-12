@@ -1,0 +1,6 @@
+HMDA 2024 - data source log
+File: 2024_public_lar_one_year_csv.csv
+Size: 4,636,628,799 bytes (4.637 GB)
+SHA-256: 223da0f8d882436e95e03b3af3e41efa9cc1538683d4a912ab0b667d2ffa10aa
+Rows: 12,259,199
+Columns: 99

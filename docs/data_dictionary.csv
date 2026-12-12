@@ -1,0 +1,23 @@
+Variable,Type,Unit / Format,Official HMDA 2024 Definition,Used In
+activity_year,Integer,Year (2024),Reporting year filter (=2024),All stages
+lei,String,20-char ID,Legal Entity Identifier of reporting financial institution,Lender analysis
+action_taken,Integer,Code 1–8,"1=Originated, 2=Appr not acc, 3=Denied, 4=Withdrawn, 5=Incomplete, 6=Purchased, 7/8=Preappr","Table 0, RQ1–4"
+loan_type,Integer,Code 1–4,"1=Conventional, 2=FHA, 3=VA, 4=USDA/RHS","RQ2, ML"
+loan_purpose,Integer,"Code 1,2,31,32,4,5","1=Purchase, 2=Improvement, 31=Refinance, 32=Cash-out Refi, 4=Other, 5=N/A","RQ1, RQ2, ML"
+business_or_commercial_purpose,Integer,"Code 1, 2, 1111","1=Primarily business/commercial, 2=Not primarily business/commercial",Scope sensitivity
+open_end_line_of_credit,Integer,"Code 1, 2, 1111","1=Open-end line of credit (HELOC), 2=Not open-end",Scope sensitivity
+reverse_mortgage,Integer,"Code 1, 2, 1111","1=Reverse mortgage, 2=Not reverse mortgage",Scope sensitivity
+total_units,String,"1..4, >4",Number of individual dwelling units securing the loan,Scope sensitivity
+lien_status,Integer,Code 1–2,"1=First lien, 2=Subordinate lien","RQ1/RQ2, Logit, ML"
+occupancy_type,Integer,Code 1–3,"1=Principal residence, 2=Second residence, 3=Investment property",ML
+loan_amount,Double,USD,Loan or requested amount (rounded to $10k midpoints),"RQ3, Scope, ML"
+property_value,Double,USD,Property value (rounded to $10k midpoints),"Outliers, ML"
+combined_loan_to_value_ratio,Double,Percent (%),Total secured debt divided by property value,"Outliers, Logit, ML"
+income,Double,Thousand USD,Gross annual income relied upon (rounded to $1k),"RQ4, ML"
+debt_to_income_ratio,String,Published Band,"DTI bracket (<20%, 20%-<30%, 30%-<36%, 36..49, 50%-60%, >60%, NA, Exempt)","RQ1, Logit, ML"
+interest_rate,Double,Percent (%),Contract note interest rate on originated/approved loans,"RQ2, Regression"
+rate_spread,Double,pp vs APOR,APR minus Average Prime Offer Rate (APOR),RQ2
+loan_term,Double,Months,Scheduled amortization/maturity term in months,"RQ2, ML"
+state_code,String,2-letter USPS,Property state or territory (50 states + DC analyzed as states),"RQ3, Benchmark"
+applicant_age,String,Published Band,"Applicant age bracket (<25, 25-34, ..., >74, 8888, 9999)",Age ablation
+denial_reason_1..4,Integer,"Code 1–10, 1111","1=DTI, 2=Empl, 3=Credit, 4=Collat, 5=Cash, 6=Unverif, 7=Incomp, 8=MI, 9=Other, 10=NA",RQ4
